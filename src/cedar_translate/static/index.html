@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lebanese Arabic Translator</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="brand">
+          <img src="/static/favicon.svg" alt="Cedar tree" class="brand-logo" />
+          <div>
+            <h1>Lebanese Arabic Translator</h1>
+            <p>English ↔ Lebanese Arabic using the Levanti Corpus and LLM-based Arabizi transliteration.</p>
+            <p>By Elya :)</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="en2leb">English → Lebanese</button>
+          <button class="tab" data-tab="leb2en">Lebanese → English</button>
+        </div>
+
+        <section id="tab-en2leb" class="tab-panel active">
+          <div class="field">
+            <label for="en-input">English input</label>
+            <textarea id="en-input" rows="6" placeholder="Type English here..."></textarea>
+          </div>
+          <div class="grid two">
+            <div class="field">
+              <label for="speaker-gender">Speaker gender</label>
+              <select id="speaker-gender">
+                <option value="unknown">Unknown</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subject-gender">Subject gender</label>
+              <select id="subject-gender">
+                <option value="unknown">Unknown</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+          <button id="translate-en-btn" class="primary">Translate</button>
+          <div id="en-loading" class="status hidden">Working...</div>
+          <div id="en-error" class="error hidden"></div>
+          <div class="outputs">
+            <div class="field">
+              <label>Lebanese Arabic script</label>
+              <textarea id="arabic-output" rows="5" readonly></textarea>
+            </div>
+            <div class="field">
+              <label>Transliterated Lebanese</label>
+              <textarea id="translit-output" rows="5" readonly></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-leb2en" class="tab-panel">
+          <div class="field">
+            <label for="leb-input">Lebanese input</label>
+            <textarea id="leb-input" rows="6" placeholder="Type Lebanese Arabic script or transliteration here..."></textarea>
+          </div>
+          <div class="field">
+            <label for="leb-mode">Input mode</label>
+            <select id="leb-mode">
+              <option value="auto">Auto-detect</option>
+              <option value="arabic_script">Arabic script</option>
+              <option value="transliterated">Transliterated</option>
+            </select>
+          </div>
+          <button id="translate-leb-btn" class="primary">Translate</button>
+          <div id="leb-loading" class="status hidden">Working...</div>
+          <div id="leb-error" class="error hidden"></div>
+          <div class="outputs">
+            <div class="field">
+              <label>English output</label>
+              <textarea id="english-output" rows="5" readonly></textarea>
+            </div>
+            <details class="debug-box">
+              <summary>Intermediate details</summary>
+              <div class="field">
+                <label>Arabic script (used for translation)</label>
+                <textarea id="source-arabic-output" rows="4" readonly></textarea>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
